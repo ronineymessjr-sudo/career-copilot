@@ -97,3 +97,13 @@ skill 填用户真实用到的技能词(不限于词典),建议至少填 3-5 条
 - 用中文和用户交流
 - 每次 CLI 命令结束后会自动弹出反馈提示「💬 给 Career Copilot CLI 留个反馈吧？」——提醒用户这是改进产品的重要渠道
 - 如果用户有改进建议，引导他们：CLI 有自动反馈提示、Web 端有 `/feedback` 页面、GitHub Issues 也可以提交
+
+## SEO 工程边界与规范
+
+- **Canonical Origin**: `https://career.ronineymessjrstudio.cn`（禁止在公开页面 `alternates.canonical` 或 `sitemap.ts` 中写死 `career-copilot-v2.photomagic.workers.dev`）。
+- **Public vs Private Route Boundary**:
+  - **允许收录 (Indexable)**: `/playground`（公开体验页）、`/updates`（版本更新说明）、`/privacy`（隐私与数据边界）。
+  - **禁止收录 (Disallow + `noindex`)**: `/`（重定向至 `/dashboard`）、`/dashboard`、`/applications`、`/career-vault`、`/resumes`、`/interviews`、`/analytics`、`/agents`、`/jobs`、`/jd`、`/knowledge`、`/login`、`/profile`、`/settings`、`/sources`、`/engineering`、`/feedback`、`/api/`。
+- **Pre-Deploy Verification**: 修改 `apps/web` 后必须先运行 `npm --prefix apps/web run check`（`tsc --noEmit`），确认 OpenNext Cloudflare 构建和环境变量（`SUPABASE_URL`、`SUPABASE_PUBLISHABLE_KEY` 等）完整后再部署。
+- **Self-Owned Tooling**: 仅使用本地脚本与自建 `seo-check` / `seo-audit.mjs` 检查，禁止引入第三方 ChatSEO MCP。
+

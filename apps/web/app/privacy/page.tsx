@@ -5,7 +5,7 @@ import { ArrowRight, CheckCircle2, ShieldCheck, Sparkles } from "lucide-react";
 export const metadata: Metadata = {
   title: "隐私与数据边界 | Career Copilot",
   description: "Career Copilot 公开 Demo、登录控制台和外部投递动作的数据边界。",
-  alternates: { canonical: "https://career-copilot-v2.photomagic.workers.dev/privacy" },
+  alternates: { canonical: "/privacy" },
 };
 
 const boundaries = [
